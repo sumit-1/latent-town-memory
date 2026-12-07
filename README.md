@@ -7,6 +7,18 @@ uses the same memory to follow instructions like "go to the bakery".**
 Everything runs on one 12 GB laptop GPU. Every number below is measured on towns the model never saw in
 training.
 
+<p align="center">
+  <a href="demos/walk_town8_preview.mp4"><img src="demos/walk_town8.gif" alt="Agent walking a never-seen procedurally generated town; map with true path vs. the memory's own position estimate; questions answered from memory" width="100%"></a>
+</p>
+
+*Town #8 is procedurally generated, and this is the first time the AI has seen it. It was held out of all
+training, and it is the best of 24 held-out towns on these questions; the median town gets 70%.*
+- **Left:** what the agent sees (64×64 px).
+- **Middle:** its true path (red) against where its memory thinks it is (blue).
+- **Right:** questions answered from memory alone, checked against the truth.
+
+Click the animation for the full video with the architecture and results slides.
+
 | | |
 |---|---|
 | ![town](docs/figures/town3.png) | Example: a 500-step walk through held-out town 3. Ten of the 64×64 frames the agent saw, plus the town map with its path. The agent is then asked "Have we crossed the river?", "Which way is the bakery?", "Which did we see first: the tavern or the bakery?"… and answers from memory alone. **The language model never sees an image.** |

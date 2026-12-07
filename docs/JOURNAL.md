@@ -1422,3 +1422,13 @@ Video now has: intro card (procedurally generated, first time the AI sees this t
 TL;DR slides at the end (architecture: frames → JEPA-style slot memory → bridge MLP → Qwen2.5-0.5B+LoRA; how
 each part learns; results pulled from the run logs; honest limits). Architecture slide says "JEPA-style" because
 the world model predicts future pixel frames (not a pure latent-space JEPA) since v4.
+
+### Repository
+User asked for a shareable repo. Created `latent-town-memory/` (a git repo inside the project, branch main, first
+commit 42ef51c): code, docs (PLAN, JOURNAL, MiniWorld report), figures, demo videos; no data or checkpoints
+(runs/ is ~49 GB). README explains the architecture, results with controls, setup/reproduce commands, and how the
+model differs from JEPA (started as JEPA in v0; now action-conditioned recurrent slot memory with pixel targets +
+privileged aux heads). The copy is produced by `python -m tools.export_repo` (copying, not moving, so running
+jobs keep their paths); machine paths in env/godot_client.py become GODOT_BIN + a relative project path.
+Re-run the exporter and commit inside the repo after new results (tqa_v6, nav, final videos).
+Pushed to https://github.com/sumit-1/latent-town-memory (public, user's request). Commit author switched to the GitHub no-reply address before pushing (repo-local git config) so the personal email isn't published.
