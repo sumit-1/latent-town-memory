@@ -204,12 +204,19 @@ python -m train.phase4_nav --eval nav_v0 --n_towns 50          # closed loop on 
 ## Demos
 
 ```bash
-python -m tools.town_chat --qa tqa_v4 --town 3 --T 500              # talk to the agent about a held-out walk
+python -m tools.town_chat --qa tqa_v4 --town 3                      # talk to the agent about a held-out walk
 python -m tools.demo_walk --qa tqa_v4 --world town_v3 --town 8      # video: view | map + memory's pose | Q&A | slides
 python -m tools.lang_check --qa tqa_v4                              # paraphrase robustness + general English
 ```
 
 Checkpoints and data (about 50 GB) are not in this repository.
+
+## References
+
+- [Balestriero & LeCun, *Counterfactual World Models: JEPAs That Reason About "What If"*, arXiv:2611.24778](https://arxiv.org/abs/2611.24778). **Borrowed:** the evaluation protocol: report every result next to a copy baseline and a shuffled control (here, shuffled memory). Its residual-reuse counterfactual method is not used.
+- [Ren, Wang, Hoang, Kuang & LeCun, *The Content–Geometry Tradeoff in World Models: When JEPA Learns Latent Maps*, arXiv:2611.35007](https://arxiv.org/abs/2611.35007). **Borrowed:** the gated residual predictor (current state + gate × change, gate init 0.1), used in every model since v2; the sliced variance floor (SVReg), tried in v3 and dropped. The slowness term is not used.
+
+Also builds on I-JEPA / V-JEPA (starting point), Slot Attention (competitive slot write), LoRA, LLaVA / BLIP-2-style staged training, and DART / DAgger (navigation).
 
 ## Status
 

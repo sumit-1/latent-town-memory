@@ -1432,3 +1432,23 @@ privileged aux heads). The copy is produced by `python -m tools.export_repo` (co
 jobs keep their paths); machine paths in env/godot_client.py become GODOT_BIN + a relative project path.
 Re-run the exporter and commit inside the repo after new results (tqa_v6, nav, final videos).
 Pushed to https://github.com/sumit-1/latent-town-memory (public, user's request). Commit author switched to the GitHub no-reply address before pushing (repo-local git config) so the personal email isn't published.
+
+### tqa_v5 eval step 600
+held-out .59/.71/.71 | shuffled .27/.38/.49 | majority .52/.51/.44 | train towns .58/.65/.64.
+vs tqa_v4 final (.66/.74/.68): long-gap split now best ever (.71); in-view lower. Per type (in/out<50/out>=50):
+crossed 1.00/.86/.82, crossings .40/.68/.71, seen .68/.83/.79, direction .42/.46/.62, distance .58/.66/.68,
+side .64/.74/.65, order .75/.75/.64, bridge_order .77/.82/.70. Direction still ~.5 despite the 7x better pose
+memory → the direction bottleneck is the language read-out, not memory. Long-gap crossings/bridge_order improved.
+
+### Blog post
+Wrote docs/blog_tokenshark.md (user's blog, tokenshark.ai): a reproduction-grade writeup of everything so far.
+Published locally into the website repo as D:\main\tokenshark-website\docs\research\04_latent_town_memory_walkthrough.md (+ 04_latent_town_memory/ assets), registered in zensical.toml nav, research index, homepage, articles index and sidebar. Built cleanly; not deployed.
+
+### Attribution (user request: did we borrow from the LeCun papers?)
+Yes, from two papers the user shared on 2026-12-05:
+* Balestriero & LeCun, Counterfactual World Models (arXiv:2611.24778): the evaluation protocol (copy baseline
+  = their "factual copying", shuffled control → our shuffled memory). Residual reuse itself was not used.
+* Ren, Wang, Hoang, Kuang & LeCun, Content–Geometry Tradeoff (arXiv:2611.35007): gated residual predictor
+  (gate init 0.1, in every model since v2) and SVReg (v3, dropped). Slowness term / slow slots not used.
+Added a "References and What We Borrowed" section (+ BibTeX) to the blog (both copies) and the repo README;
+in-text citations at the controls, predictor and v2/v3 rows. Also fixed a stale `--T 500` in the README's town_chat command.
