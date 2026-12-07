@@ -1,0 +1,15 @@
+# Python 3.12. Install a CUDA build of PyTorch first (https://pytorch.org), e.g. torch 2.14 + cu130.
+torch>=2.10
+transformers>=5.0
+peft>=0.20
+accelerate>=1.10
+safetensors>=0.6
+numpy>=2.0
+matplotlib>=3.10
+pillow>=11
+imageio>=2.37
+imageio-ffmpeg>=0.6      # bundles ffmpeg for the demo videos
+miniworld>=2.1           # only for the earlier MiniWorld phase
+gymnasium>=1.0
+psutil>=7
+nvidia-ml-py>=12         # GPU temperature for tools/thermal_guard.py

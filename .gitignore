@@ -1,0 +1,13 @@
+# data, checkpoints, logs (tens of GB; not versioned)
+runs/
+*.npz
+*.pt
+*.safetensors
+*.log
+# python / tools
+__pycache__/
+*.pyc
+.venv/
+# godot editor cache
+godot_town/.godot/
+*.import
